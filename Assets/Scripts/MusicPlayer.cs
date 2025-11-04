@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-[RequireComponent(typeof(AudioSource))]
 public class MusicPlayer : MonoBehaviour
 {
     AudioSource audioSource;
@@ -11,6 +10,7 @@ public class MusicPlayer : MonoBehaviour
     void OnEnable()
     {
         audioSource = GetComponent<AudioSource>();
+
         PlopUpController.plopInCompleted += Play;
     }
 

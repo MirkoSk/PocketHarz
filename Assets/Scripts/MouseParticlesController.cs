@@ -5,21 +5,22 @@ using UnityEngine;
 public class MouseParticlesController : MonoBehaviour
 {
 
-    [SerializeField] float spawnDelay = 1f;
-    [SerializeField] new ParticleSystem particleSystem = null;
-    [SerializeField] float flightHeight = 1f;
-    [SerializeField] LayerMask rayLayerMask = new LayerMask();
+    public float spawnDelay = 1f;
+    public new ParticleSystem particleSystem = null;
+    public float flightHeight = 1f;
+    public LayerMask rayLayerMask = new LayerMask();
 
-    RaycastHit hit;
-    bool active;
-    AudioSource audioSource;
+    public bool active;
+    public AudioSource audioSource;
 
 
     private void OnEnable()
     {
         audioSource = GetComponent<AudioSource>();
+
         Cursor.visible = false;
         Cursor.lockState = CursorLockMode.Locked;
+
         PlopUpController.plopInCompleted += Activate;
     }
 
@@ -27,15 +28,8 @@ public class MouseParticlesController : MonoBehaviour
     {
         Cursor.visible = true;
         Cursor.lockState = CursorLockMode.None;
+
         PlopUpController.plopInCompleted -= Activate;
-    }
-
-    // Start is called before the first frame update
-    private void OnDrawGizmos()
-    {
-        if (!active) return;
-
-        Gizmos.DrawWireSphere(hit.point, 0.05f);
     }
 
     // Update is called once per frame
@@ -44,7 +38,7 @@ public class MouseParticlesController : MonoBehaviour
         if (!active) return;
 
         Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
-
+        RaycastHit hit;
         if (Physics.Raycast(ray, out hit, 30.0f, rayLayerMask))
         {
             if (!particleSystem.isPlaying) particleSystem.Play();
@@ -63,11 +57,11 @@ public class MouseParticlesController : MonoBehaviour
     {
         StartCoroutine(Wait(spawnDelay, () =>
         {
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.lockState = CursorLockMode.Confined;
-        particleSystem.Play();
-        audioSource?.Play();
-        StartCoroutine(Wait(2f, () => { active = true; }));
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.lockState = CursorLockMode.Confined;
+            particleSystem.Play();
+            audioSource?.Play();
+            StartCoroutine(Wait(2f, () => { active = true; }));
         }));
     }
 
